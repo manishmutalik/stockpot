@@ -1,5 +1,15 @@
 # Changelog
 
+## Landing page: link previews
+
+- A link to stockpot.in shared on LinkedIn, WhatsApp, Facebook or X showed only "Stockpot": the page is drawn by
+  JavaScript, which link-preview crawlers don't run, and the static `index.html` head held only a title. It now carries a
+  meta description, Open Graph tags (`og:title`, `og:description`, `og:image` with its size and alt text, `og:url`,
+  `og:type`, `og:site_name`) and Twitter card tags (`summary_large_image`). The server sends this same `index.html` for
+  every path, so every page gets them.
+- A 1200×630 preview image, `public/og-image.jpg` (served at `/og-image.jpg`): the headline, who it is for, "Launching
+  soon · stockpot.in" and the demo kitchen's Dashboard. The wording promises nothing about existing customers.
+
 ## Demo kitchen refresh: done by the server
 
 - The daily refresh of a stale demo kitchen (#135) did nothing on the website: it rewrote the demo's records from the
